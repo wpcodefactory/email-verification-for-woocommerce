@@ -2,7 +2,7 @@
 /**
  * Email Verification for WooCommerce - Admin Class.
  *
- * @version 3.2.8
+ * @version 3.3.3
  * @since   1.5.0
  * @author  WPFactory
  */
@@ -305,7 +305,7 @@ if ( ! class_exists( 'Alg_WC_Email_Verification_Admin' ) ) :
 		/**
 		 * handle_bulk_actions_users.
 		 *
-		 * @version 2.8.6
+		 * @version 3.3.3
 		 * @since   1.9.6
 		 *
 		 * @param $redirect_to
@@ -316,6 +316,21 @@ if ( ! class_exists( 'Alg_WC_Email_Verification_Admin' ) ) :
 		 *
 		 */
 		function handle_bulk_user_actions( $redirect_to, $doaction, $user_ids ) {
+			check_admin_referer( 'bulk-users' );
+
+			if ( ! $this->is_user_allowed_to_interact_with_admin_ui() ) {
+				return $redirect_to;
+			}
+
+			// Only process users the current user is allowed to edit (e.g. blocks other sites' users on a multisite network).
+			$user_ids = array_values( array_filter( array_map( 'intval', (array) $user_ids ), function ( $user_id ) {
+				return $user_id > 0 && current_user_can( 'edit_user', $user_id );
+			} ) );
+
+			if ( empty( $user_ids ) ) {
+				return $redirect_to;
+			}
+
 			$redirect_to = remove_query_arg( $this->get_query_args_to_remove( 'bulk_user_actions' ), $redirect_to );
 			switch ( $doaction ) {
 				case 'alg_wc_ev_resend':
@@ -455,7 +470,7 @@ if ( ! class_exists( 'Alg_WC_Email_Verification_Admin' ) ) :
 		/**
 		 * get_user_id_from_action.
 		 *
-		 * @version 3.2.5
+		 * @version 3.3.3
 		 * @since   1.6.0
 		 */
 		function get_user_id_from_action( $action, $do_check_nonce = true ) {
@@ -464,7 +479,7 @@ if ( ! class_exists( 'Alg_WC_Email_Verification_Admin' ) ) :
 				wp_die( esc_html__( 'Nonce not found or not verified.', 'emails-verification-for-woocommerce' ) );
 			}
 			$action_value = isset( $_GET[ $action ] ) ? sanitize_text_field( wp_unslash( $_GET[ $action ] ) ) : '';
-			if ( ! empty( $action_value ) && ( $user_id = intval( $action_value ) ) > 0 && $this->is_user_allowed_to_interact_with_admin_ui() ) {
+			if ( ! empty( $action_value ) && ( $user_id = intval( $action_value ) ) > 0 && $this->is_user_allowed_to_interact_with_admin_ui() && current_user_can( 'edit_user', $user_id ) ) {
 				return $user_id;
 			}
 
