@@ -2,7 +2,7 @@
 /**
  * Email Verification for WooCommerce - Guest Verification.
  *
- * @version 3.2.5
+ * @version 3.3.3
  * @since   2.8.0
  * @author  WPFactory
  */
@@ -380,7 +380,7 @@ if ( ! class_exists( 'Alg_WC_Email_Verification_Guest_Verification' ) ) {
 		/**
 		 * send_guest_verification.
 		 *
-		 * @version 3.2.5
+		 * @version 3.3.3
 		 * @since   2.5.8
 		 *
 		 * @return string
@@ -406,36 +406,28 @@ if ( ! class_exists( 'Alg_WC_Email_Verification_Guest_Verification' ) ) {
 					)
 				);
 
-				$inser_new_row = true;
-
-				if ( $send == 'resend' ) {
-					$inser_new_row = true;
-				}
+				$send_email = true;
 
 				if ( ! empty( $result_arr ) ) {
-					$result_time = $result_arr->date;
+					$min_diff = (int) alg_wc_ev()->core->get_time_diff( $current_date_time, $result_arr->date );
 
-					$min_diff = (int) alg_wc_ev()->core->get_time_diff( $current_date_time, $result_time );
+					// Rate limit: never send more than one verification email per address within 15 minutes, including on resend.
 					if ( $min_diff <= 15 ) {
-						$inser_new_row = false;
-						$code          = $result_arr->code;
+						$send_email = false;
+					} elseif ( 'resend' === $send ) {
+						// Resending reuses the existing verification code.
+						$code = $result_arr->code;
 					}
 				}
 
-				if ( $inser_new_row ) {
+				if ( $send_email ) {
 					$wpdb->delete( $table_name, array( 'email' => $email ) );
 					$wpdb->insert( $table_name, array(
-						"code"   => $code,
-						"email"  => $email,
-						"status" => '0',
-						"date"   => $current_date_time
+						'code'   => $code,
+						'email'  => $email,
+						'status' => '0',
+						'date'   => $current_date_time,
 					) );
-					if ( $send != 'resend' ) {
-						$this->send_guest_verify_email( $email, $code );
-					}
-				}
-
-				if ( $send == 'resend' && ! $inser_new_row ) {
 					$this->send_guest_verify_email( $email, $code );
 				}
 			}
@@ -445,7 +437,7 @@ if ( ! class_exists( 'Alg_WC_Email_Verification_Guest_Verification' ) ) {
 		/**
 		 * sync verification if guest function.
 		 *
-		 * @version 3.2.5
+		 * @version 3.3.3
 		 * @since   2.6.9
 		 * @see     sync_verification_if_guest()
 		 *
@@ -483,7 +475,7 @@ if ( ! class_exists( 'Alg_WC_Email_Verification_Guest_Verification' ) ) {
 					if ( $this->is_guest_email_already_verified( $email ) && ! empty( $code ) ) {
 						alg_wc_ev()->core->activate_user( array(
 							'user_id'  => $user_id,
-							'directly' => true,
+							'directly' => false,
 							'code'     => $code
 						) );
 					}

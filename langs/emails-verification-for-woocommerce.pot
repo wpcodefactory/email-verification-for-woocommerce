@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: emails-verification-for-woocommerce 3.3.1\n"
+"Project-Id-Version: emails-verification-for-woocommerce 3.3.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/emails-verification-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-13T19:55:06+02:00\n"
+"POT-Creation-Date: 2026-12-09T01:11:25+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: emails-verification-for-woocommerce\n"
@@ -122,64 +122,64 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: bulk action name
-#: includes/class-alg-wc-ev-admin.php:406
+#: includes/class-alg-wc-ev-admin.php:421
 #: includes/settings/class-alg-wc-ev-settings-admin.php:126
 #: includes/settings/class-alg-wc-ev-settings-admin.php:128
 msgid "Resend verification email"
 msgstr ""
 
 #. translators: %s: bulk action name
-#: includes/class-alg-wc-ev-admin.php:409
+#: includes/class-alg-wc-ev-admin.php:424
 #: includes/settings/class-alg-wc-ev-settings-admin.php:134
 #: includes/settings/class-alg-wc-ev-settings-admin.php:136
 msgid "Verify users"
 msgstr ""
 
 #. translators: %s: bulk action name
-#: includes/class-alg-wc-ev-admin.php:412
+#: includes/class-alg-wc-ev-admin.php:427
 #: includes/settings/class-alg-wc-ev-settings-admin.php:142
 #: includes/settings/class-alg-wc-ev-settings-admin.php:144
 msgid "Unverify users"
 msgstr ""
 
-#: includes/class-alg-wc-ev-admin.php:464
+#: includes/class-alg-wc-ev-admin.php:479
 msgid "Nonce not found or not verified."
 msgstr ""
 
 #. translators: %s: user info with ID
-#: includes/class-alg-wc-ev-admin.php:545
+#: includes/class-alg-wc-ev-admin.php:560
 msgid "User %s: verified."
 msgstr ""
 
 #. translators: %s: user info with ID
-#: includes/class-alg-wc-ev-admin.php:550
+#: includes/class-alg-wc-ev-admin.php:565
 msgid "User %s: unverified."
 msgstr ""
 
 #. translators: %s: user info with ID
-#: includes/class-alg-wc-ev-admin.php:555
+#: includes/class-alg-wc-ev-admin.php:570
 msgid "User %s: activation link resent."
 msgstr ""
 
-#: includes/class-alg-wc-ev-admin.php:584
+#: includes/class-alg-wc-ev-admin.php:599
 #: includes/class-alg-wc-ev-core.php:1181
 #: includes/settings/class-alg-wc-ev-settings-shortcodes.php:82
 msgid "Verified"
 msgstr ""
 
-#: includes/class-alg-wc-ev-admin.php:600
+#: includes/class-alg-wc-ev-admin.php:615
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/class-alg-wc-ev-admin.php:619
+#: includes/class-alg-wc-ev-admin.php:634
 msgid "Email not verified"
 msgstr ""
 
-#: includes/class-alg-wc-ev-admin.php:622
+#: includes/class-alg-wc-ev-admin.php:637
 msgid "Verify"
 msgstr ""
 
-#: includes/class-alg-wc-ev-admin.php:624
+#: includes/class-alg-wc-ev-admin.php:639
 #: includes/class-alg-wc-ev-guest-verification.php:69
 #: includes/class-alg-wc-ev-guest-verification.php:76
 #: includes/settings/class-alg-wc-ev-settings-messages.php:106
@@ -187,11 +187,11 @@ msgstr ""
 msgid "Resend"
 msgstr ""
 
-#: includes/class-alg-wc-ev-admin.php:628
+#: includes/class-alg-wc-ev-admin.php:643
 msgid "Email verified"
 msgstr ""
 
-#: includes/class-alg-wc-ev-admin.php:631
+#: includes/class-alg-wc-ev-admin.php:646
 msgid "Unverify"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgid "Your account has been activated successfully on %s."
 msgstr ""
 
 #: includes/class-alg-wc-ev-emails.php:474
-#: includes/class-alg-wc-ev-guest-verification.php:515
+#: includes/class-alg-wc-ev-guest-verification.php:507
 #: includes/pro/class-alg-wc-ev-activation-wc-email-pro.php:159
 #: includes/settings/class-alg-wc-ev-settings-email.php:140
 msgid "Please activate your account"
